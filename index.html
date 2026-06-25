@@ -1,16 +1,24 @@
 <!DOCTYPE html>
 <html lang="fr" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- FIX: Ensure viewport is correct and prevents user-scaling issues on small screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>Berlin Cheese | L'Expérience Premium Street Food</title>
+    <meta name="description"
+        content="Berlin Cheese - L'expérience ultime du fromage fondu à Djelfa. Street food premium avec livraison rapide. Appelez le 0563674193.">
+
     <!-- Tailwind CSS Engine CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Fonts Premium Setup -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Montserrat:wght@500;700;800;900&display=swap"
+        rel="stylesheet">
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -19,7 +27,7 @@
                     colors: {
                         berlinDark: '#0A0A0A',
                         berlinCard: '#121212',
-                        berlinYellow: '#FFC700', 
+                        berlinYellow: '#FFC700',
                         berlinRed: '#E53E3E',
                     },
                     fontFamily: {
@@ -32,372 +40,1030 @@
     </script>
 
     <style>
+        /* =============================================================
+           CRITICAL MOBILE OVERFLOW FIX
+           Prevents any element from causing horizontal scroll.
+           overflow-x: hidden on both html AND body is required.
+        ============================================================= */
+        html {
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Cairo', 'Montserrat', sans-serif;
+            /* FIX: overflow-x hidden prevents RTL/flex elements from spilling out */
+            overflow-x: hidden;
+            /* FIX: Ensure full width, no shifts */
+            width: 100%;
+            max-width: 100vw;
             transition: background-color 0.4s ease, color 0.4s ease;
+            /* Dark mode default background */
+            background-color: #0A0A0A;
+            color: #ffffff;
         }
+
+        /* =============================================================
+           DARK MODE - Keep full dark background
+        ============================================================= */
+        html.dark body {
+            background-color: #0A0A0A;
+            color: #ffffff;
+        }
+
+        /* =============================================================
+           LIGHT MODE - Dark base, only cards/elements become light.
+           The main body/page background stays dark-elegant (#0a0a0a).
+           Only specific interactive components get light styling.
+        ============================================================= */
+        html:not(.dark) body {
+            /* FIX: Keep background dark even in light mode for elegance */
+            background-color: #0f0f0f;
+            color: #f5f5f5;
+        }
+
+        /* =============================================================
+           CONTAINER UTILITY - Used on every section for consistent width
+           FIX: max-width + mx-auto + symmetric horizontal padding
+        ============================================================= */
+        .site-container {
+            width: 100%;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            /* FIX: Symmetric padding, smaller on mobile */
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        @media (min-width: 480px) {
+            .site-container {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .site-container {
+                padding-left: 32px;
+                padding-right: 32px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .site-container {
+                padding-left: 48px;
+                padding-right: 48px;
+            }
+        }
+
+        /* =============================================================
+           HEADER FIX
+           The header is sticky and spans full width.
+           Its INNER container must match the same width as page content.
+           FIX: bg-berlinDark/95 in dark, semi-transparent dark in light mode
+           — NEVER pure white background on the header.
+        ============================================================= */
+        header {
+            width: 100%;
+            /* FIX: No overflow from header */
+            overflow: hidden;
+        }
+
+        /* Header dark mode */
+        html.dark header {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(39, 39, 42, 1);
+        }
+
+        /* FIX: Light mode header — dark glass effect, NOT pure white */
+        html:not(.dark) header {
+            background-color: rgba(15, 15, 15, 0.92);
+            border-bottom: 1px solid rgba(255, 199, 0, 0.12);
+        }
+
+        /* =============================================================
+           LUXURY GLOW
+        ============================================================= */
         .luxury-glow {
-            box-shadow: 0 0 50px rgba(255, 199, 0, 0.05);
+            box-shadow: 0 0 60px rgba(255, 199, 0, 0.06);
         }
+
+        /* =============================================================
+           MENU CARD HOVER ANIMATIONS
+        ============================================================= */
         .menu-card {
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         .menu-card:hover {
             transform: translateY(-8px) scale(1.01);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
         }
+
+        /* =============================================================
+           FAQ ACCORDION
+        ============================================================= */
         .faq-answer {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.3s ease-out;
+            transition: max-height 0.35s ease-out;
         }
+
         .faq-item.active .faq-answer {
-            max-height: 200px;
+            max-height: 220px;
         }
+
         .faq-item.active .faq-icon {
             transform: rotate(180deg);
         }
+
         .faq-icon {
             transition: transform 0.3s ease;
         }
+
+        /* =============================================================
+           HERO AMBIENT GLOW BLOB
+        ============================================================= */
+        .hero-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* =============================================================
+           MOBILE BUTTON FIXES
+           FIX: Buttons must be full-width on mobile, equal width on desktop.
+           Prevents buttons from having different widths and misaligned layouts.
+        ============================================================= */
+        .cta-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .cta-btn-group a {
+            /* FIX: Full width on mobile for equal sizing */
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 640px) {
+            .cta-btn-group {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .cta-btn-group a {
+                width: auto;
+                min-width: 200px;
+            }
+        }
+
+        /* =============================================================
+           HERO SECTION BUTTON GROUP
+        ============================================================= */
+        .hero-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-btn-group a {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 640px) {
+            .hero-btn-group {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .hero-btn-group a {
+                width: auto;
+                min-width: 180px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-btn-group {
+                justify-content: flex-start;
+            }
+        }
+
+        /* =============================================================
+           SECTION CONCEPT CARDS
+        ============================================================= */
+        html:not(.dark) .concept-card {
+            background-color: #1a1a1a;
+            border-color: rgba(255, 199, 0, 0.1);
+        }
+
+        html.dark .concept-card {
+            background-color: #121212;
+            border-color: #27272a;
+        }
+
+        /* =============================================================
+           MENU CARDS — both modes
+        ============================================================= */
+        html:not(.dark) .menu-card {
+            background-color: #161616;
+            border-color: rgba(255, 199, 0, 0.08);
+        }
+
+        html.dark .menu-card {
+            background-color: #121212;
+            border-color: #27272a;
+        }
+
+        /* =============================================================
+           FAQ ITEMS — both modes
+        ============================================================= */
+        html:not(.dark) .faq-item {
+            background-color: #1a1a1a;
+            border-color: rgba(255, 199, 0, 0.08);
+        }
+
+        html.dark .faq-item {
+            background-color: #121212;
+            border-color: #27272a;
+        }
+
+        /* =============================================================
+           ABOUT SECTION background
+        ============================================================= */
+        html.dark .about-section {
+            background-color: #0d0d0d;
+            border-color: #18181b;
+        }
+
+        html:not(.dark) .about-section {
+            background-color: #111111;
+            border-color: rgba(255, 199, 0, 0.08);
+        }
+
+        /* =============================================================
+           CTA SECTION CARD
+        ============================================================= */
+        html.dark .cta-card {
+            background: linear-gradient(135deg, #121212, #0d0d0d);
+            border-color: #27272a;
+        }
+
+        html:not(.dark) .cta-card {
+            background: linear-gradient(135deg, #161616, #111111);
+            border-color: rgba(255, 199, 0, 0.12);
+        }
+
+        /* =============================================================
+           THEME TOGGLE BUTTON
+        ============================================================= */
+        html.dark #theme-toggle {
+            background-color: #18181b;
+            border-color: #3f3f46;
+        }
+
+        html:not(.dark) #theme-toggle {
+            background-color: #1f1f1f;
+            border-color: rgba(255, 199, 0, 0.3);
+        }
+
+        /* =============================================================
+           FOOTER — always dark
+        ============================================================= */
+        footer {
+            background-color: #000000;
+        }
+
+        /* =============================================================
+           MICRO-ANIMATIONS & INTERACTIONS
+        ============================================================= */
+        a,
+        button {
+            transition: all 0.25s ease;
+        }
+
+        /* =============================================================
+           RESPONSIVE: iPhone small screens (320px to 430px)
+           FIX: Tighten spacing, shrink font sizes slightly,
+           ensure no overflow from large text or wide elements.
+        ============================================================= */
+        @media (max-width: 430px) {
+
+            /* Logo text — prevent overflow */
+            .brand-name {
+                font-size: 16px;
+                letter-spacing: 0.1em;
+            }
+
+            /* Phone number button in header */
+            .header-phone-btn {
+                font-size: 10px;
+                padding: 8px 10px;
+                letter-spacing: 0.05em;
+            }
+
+            /* Hero headline */
+            .hero-headline {
+                font-size: 2.25rem;
+                line-height: 1.15;
+            }
+
+            /* Hero image */
+            .hero-image {
+                height: 280px !important;
+            }
+
+            /* Section headings */
+            .section-heading {
+                font-size: 1.6rem;
+            }
+
+            /* CTA section heading */
+            .cta-heading {
+                font-size: 1.75rem;
+            }
+
+            /* Gallery: 2 columns on very small screens */
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-img {
+                height: 150px !important;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .hero-headline {
+                font-size: 1.9rem;
+            }
+
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .logo-icon {
+                width: 42px !important;
+                height: 42px !important;
+            }
+        }
+
+        /* =============================================================
+           GOLD SHIMMER ANIMATION on hero heading
+        ============================================================= */
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(90deg, #FFC700, #FFE066, #FFC700, #FFE066);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        /* =============================================================
+           SCROLL REVEAL (subtle fade-in on load)
+        ============================================================= */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        .fade-up-delay-1 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .fade-up-delay-2 {
+            animation-delay: 0.25s;
+            opacity: 0;
+        }
+
+        .fade-up-delay-3 {
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+
+        .fade-up-delay-4 {
+            animation-delay: 0.55s;
+            opacity: 0;
+        }
+
+        /* =============================================================
+           GRADIENT BORDER HELPER
+        ============================================================= */
+        .gradient-border-frame {
+            padding: 2px;
+            background: linear-gradient(135deg, #dc2626, #f59e0b, #facc15);
+            border-radius: 1rem;
+        }
+
+        /* =============================================================
+           CONCEPT ICON CIRCLE
+        ============================================================= */
+        .concept-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(255, 199, 0, 0.15), rgba(255, 199, 0, 0.05));
+            border: 1px solid rgba(255, 199, 0, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
     </style>
 </head>
-<body class="bg-berlinDark text-white antialiased dark:bg-berlinDark dark:text-white bg-amber-50/40 text-zinc-900 transition-colors duration-300">
+
+<!-- FIX: Removed conflicting bg-amber-50/40 and text-zinc-900 classes from body.
+     Background is always dark; CSS above handles both modes.
+     Tailwind dark: variants still work for per-component overrides. -->
+
+<body class="antialiased">
 
     <!--=======================================================================
         1. NAVIGATION BAR
+        FIX: header width=100%, inner container uses .site-container class
+             for consistent width matching all other page sections.
+             Header background is dark in BOTH modes (no pure white).
     ========================================================================-->
-    <header class="w-full sticky top-0 z-50 backdrop-blur-md border-b transition-colors duration-300 dark:bg-berlinDark/95 bg-white/95 border-zinc-200 dark:border-zinc-900">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            
-            <!-- Logo officiel -->
-            <a href="#" class="flex items-center gap-4">
-                <div class="w-14 h-14 rounded-full overflow-hidden border border-berlinYellow/40">
-                    <img src="https://i.ibb.co/7t6VgtJ7/image.png" alt="Berlin Cheese Logo" class="w-full h-full object-cover">
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-black text-xl tracking-wider dark:text-white text-zinc-900 font-montserrat">BERLIN CHEESE</span>
-                    <span class="text-[10px] text-berlinYellow font-bold tracking-widest uppercase font-montserrat">Premium Street Food</span>
-                </div>
-            </a>
+    <header class="w-full sticky top-0 z-50 backdrop-blur-xl transition-colors duration-300">
+        <div class="site-container">
+            <div class="flex justify-between items-center py-3 sm:py-4">
 
-            <!-- Navigation Links -->
-            <div class="hidden md:flex items-center gap-10 font-bold text-xs uppercase tracking-widest font-montserrat">
-                <a href="#hero" class="text-berlinYellow hover:text-amber-500 transition duration-300">Accueil</a>
-                <a href="#menu" class="dark:text-zinc-400 text-zinc-600 hover:text-berlinYellow dark:hover:text-berlinYellow transition duration-300">Le Menu</a>
-                <a href="#gallery" class="dark:text-zinc-400 text-zinc-600 hover:text-berlinYellow dark:hover:text-berlinYellow transition duration-300">Galerie</a>
-                <a href="#faq" class="dark:text-zinc-400 text-zinc-600 hover:text-berlinYellow dark:hover:text-berlinYellow transition duration-300">FAQ</a>
-            </div>
-
-            <!-- Interrupteur Jour / Nuit (Morning Mood) & Appel -->
-            <div class="flex items-center gap-4">
-                <button id="theme-toggle" class="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border dark:border-zinc-800 border-zinc-300 text-berlinYellow transition-all duration-300 hover:scale-105">
-                    <!-- Sun Icon (Morning Mood) -->
-                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 2.293a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zm4.707 4.707a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-2.293 4.293a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM11 17a1 1 0 10-2 0v1a1 1 0 102 0v-1zm-4.293-2.293a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm2.293-4.293a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 010-1.414zM10 5a5 5 0 100 10 5 5 0 000-10z"></path></svg>
-                    <!-- Moon Icon (Night Mood) -->
-                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-                </button>
-                
-                <a href="tel:0563674193" class="bg-berlinYellow hover:bg-yellow-500 text-black font-black text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition duration-300 font-montserrat shadow-lg">
-                    0563674193
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 flex-shrink-0">
+                    <div
+                        class="logo-icon w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-berlinYellow/40 flex-shrink-0">
+                        <img src="https://i.ibb.co/7t6VgtJ7/image.png" alt="Berlin Cheese Logo"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col">
+                        <span
+                            class="brand-name font-black text-base sm:text-xl tracking-wider text-white font-montserrat leading-tight">BERLIN
+                            CHEESE</span>
+                        <span
+                            class="text-[9px] sm:text-[10px] text-berlinYellow font-bold tracking-widest uppercase font-montserrat">Premium
+                            Street Food</span>
+                    </div>
                 </a>
-            </div>
 
+                <!-- Desktop Navigation Links -->
+                <div
+                    class="hidden md:flex items-center gap-8 font-bold text-xs uppercase tracking-widest font-montserrat">
+                    <a href="#hero" class="text-berlinYellow hover:text-amber-400 transition duration-300">Accueil</a>
+                    <a href="#menu" class="text-zinc-400 hover:text-berlinYellow transition duration-300">Le Menu</a>
+                    <a href="#gallery" class="text-zinc-400 hover:text-berlinYellow transition duration-300">Galerie</a>
+                    <a href="#faq" class="text-zinc-400 hover:text-berlinYellow transition duration-300">FAQ</a>
+                </div>
+
+                <!-- Theme Toggle & Call Button -->
+                <!-- FIX: flex-shrink-0 prevents these from being squashed on mobile -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                    <button id="theme-toggle"
+                        class="p-2 sm:p-2.5 rounded-xl border border-berlinYellow/30 text-berlinYellow transition-all duration-300 hover:scale-105 hover:border-berlinYellow/60"
+                        aria-label="Changer le theme">
+                        <!-- Sun Icon -->
+                        <svg id="theme-toggle-light-icon" class="hidden w-4 h-4 sm:w-5 sm:h-5" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path
+                                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 2.293a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zm4.707 4.707a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-2.293 4.293a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM11 17a1 1 0 10-2 0v1a1 1 0 102 0v-1zm-4.293-2.293a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm2.293-4.293a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 010-1.414zM10 5a5 5 0 100 10 5 5 0 000-10z">
+                            </path>
+                        </svg>
+                        <!-- Moon Icon -->
+                        <svg id="theme-toggle-dark-icon" class="hidden w-4 h-4 sm:w-5 sm:h-5" fill="currentColor"
+                            viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- FIX: Phone button shorter text on small screens, no overflow -->
+                    <a href="tel:0563674193"
+                        class="header-phone-btn bg-berlinYellow hover:bg-yellow-400 text-black font-black text-[9px] sm:text-xs uppercase tracking-wider px-3 sm:px-5 py-2.5 sm:py-3.5 rounded-xl transition duration-300 font-montserrat shadow-lg whitespace-nowrap hover:scale-105">
+                        <span class="hidden sm:inline">0563674193</span>
+                        <span class="sm:hidden">Appeler</span>
+                    </a>
+                </div>
+
+            </div>
         </div>
     </header>
 
     <!--=======================================================================
         2. HERO SECTION
+        FIX: Uses .site-container for consistent width.
+             Grid stacks correctly on mobile.
+             Image height capped on small screens.
     ========================================================================-->
-    <section id="hero" class="relative max-w-7xl mx-auto px-6 pt-20 pb-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div class="absolute top-10 right-1/4 w-96 h-96 bg-berlinYellow/5 rounded-full blur-[150px] -z-10"></div>
-        
-        <div class="space-y-8 text-center lg:text-right">
-            <span class="inline-block dark:bg-zinc-900 bg-zinc-100 text-berlinYellow font-bold text-xs px-5 py-2.5 rounded-full uppercase tracking-widest font-montserrat border dark:border-zinc-800 border-zinc-200">
-                L'expérience ultime du fromage fondu à Djelfa
-            </span>
-            <h1 class="text-4xl sm:text-6xl font-black dark:text-white text-zinc-900 leading-tight font-montserrat">
-                Vrai Goût, <br>
-                <span class="text-berlinYellow">Vrai Fromage</span>
-            </h1>
-            <p class="dark:text-zinc-400 text-zinc-600 text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
-                Pour les amateurs de la vraie street food. Des ingrédients sélectionnés sur le volet, un lissage parfait de sauce cheddar et une préparation artisanale minute. Découvrez notre menu exclusif.
-            </p>
-            
-            <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <a href="#menu" class="bg-berlinYellow hover:bg-yellow-500 text-black font-black text-xs uppercase tracking-widest px-10 py-5 rounded-xl shadow-xl transition-all duration-300 text-center font-montserrat hover:scale-105">
-                    Découvrir Le Menu
-                </a>
-                <a href="tel:0563674193" class="border dark:border-zinc-800 border-zinc-300 hover:border-berlinYellow/50 dark:hover:border-berlinYellow/50 bg-transparent dark:text-zinc-300 text-zinc-700 font-bold text-xs uppercase tracking-widest px-10 py-5 rounded-xl transition-all duration-300 text-center font-montserrat hover:scale-105">
-                    Appeler Pour Commander
-                </a>
-            </div>
-        </div>
+    <section id="hero" class="relative py-16 sm:py-20 lg:py-28">
+        <!-- Ambient glow blobs — decorative, z-index below content -->
+        <div class="hero-glow w-72 h-72 sm:w-96 sm:h-96 top-10 right-1/4" style="background:rgba(255,199,0,0.06)"></div>
+        <div class="hero-glow w-48 h-48 bottom-10 left-10" style="background:rgba(229,62,62,0.04)"></div>
 
-        <!-- Image principale d'origine avec cadre de style Berlin (Rouge & Jaune) -->
-        <div class="relative justify-self-center lg:justify-self-end w-full max-w-[480px] transition-transform duration-700 hover:scale-[1.02] p-1.5 bg-gradient-to-tr from-red-600 via-amber-500 to-yellow-400 rounded-2xl shadow-2xl">
-            <img src="https://i.ibb.co/TDqxwn2C/image.png" alt="Berlin Burger Premium" class="w-full h-[500px] object-cover rounded-xl">
+        <div class="site-container">
+            <!-- FIX: Grid with gap controlled, stacks to 1 col on mobile -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+                <!-- Text Content -->
+                <div class="space-y-6 sm:space-y-8 text-center lg:text-right order-2 lg:order-1">
+
+                    <!-- Badge -->
+                    <span
+                        class="fade-up fade-up-delay-1 inline-block bg-berlinYellow/10 text-berlinYellow font-bold text-[10px] sm:text-xs px-4 sm:px-5 py-2 sm:py-2.5 rounded-full uppercase tracking-widest font-montserrat border border-berlinYellow/20">
+                        L'experience ultime du fromage fondu a Djelfa
+                    </span>
+
+                    <!-- Main Heading -->
+                    <h1
+                        class="hero-headline fade-up fade-up-delay-2 text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight font-montserrat">
+                        Vrai Gout,<br>
+                        <span class="gold-shimmer">Vrai Fromage</span>
+                    </h1>
+
+                    <!-- Description -->
+                    <p
+                        class="fade-up fade-up-delay-3 text-zinc-400 text-sm sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        Pour les amateurs de la vraie street food. Des ingredients selectionnes sur le volet, un lissage
+                        parfait de sauce cheddar et une preparation artisanale minute. Decouvrez notre menu exclusif.
+                    </p>
+
+                    <!-- CTA Buttons — FIX: Equal width, fully centered on mobile -->
+                    <div class="fade-up fade-up-delay-4 pt-2 hero-btn-group">
+                        <a href="#menu"
+                            class="bg-berlinYellow hover:bg-yellow-400 text-black font-black text-xs uppercase tracking-widest px-8 py-4 sm:py-5 rounded-xl shadow-xl transition-all duration-300 font-montserrat hover:scale-105">
+                            Decouvrir Le Menu
+                        </a>
+                        <a href="tel:0563674193"
+                            class="border border-zinc-700 hover:border-berlinYellow/60 bg-transparent text-zinc-300 font-bold text-xs uppercase tracking-widest px-8 py-4 sm:py-5 rounded-xl transition-all duration-300 font-montserrat hover:scale-105">
+                            Commander
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Image — FIX: Controlled max-width and height on mobile -->
+                <div class="order-1 lg:order-2 flex justify-center lg:justify-end w-full">
+                    <div
+                        class="gradient-border-frame w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg transition-transform duration-700 hover:scale-[1.02]">
+                        <img src="https://i.ibb.co/TDqxwn2C/image.png" alt="Berlin Burger Premium"
+                            class="hero-image w-full h-56 sm:h-72 md:h-96 lg:h-[500px] object-cover rounded-[14px]">
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
     <!--=======================================================================
-        3. CONCEPT SECTION
+        3. CONCEPT SECTION (3 CARDS)
+        FIX: about-section class controls bg in both modes (stays dark).
+             Cards use concept-card class.
     ========================================================================-->
-    <section id="about" class="dark:bg-zinc-950 bg-white border-t border-b dark:border-zinc-900 border-zinc-200 py-16 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="dark:bg-berlinCard bg-amber-50/50 p-8 rounded-2xl border dark:border-zinc-900 border-zinc-200 text-center space-y-4 shadow-sm">
-                <h3 class="text-lg font-bold text-berlinYellow font-montserrat">Viande Fraîche 100%</h3>
-                <p class="dark:text-zinc-400 text-zinc-600 text-sm leading-relaxed">اللحم تعنا مفروم يومياً، طري وبدون مجمدات باش تحس بالبنة الحقيقية في كل عضة.</p>
-            </div>
-            <div class="dark:bg-berlinCard bg-amber-50/50 p-8 rounded-2xl border dark:border-zinc-900 border-zinc-200 text-center space-y-4 shadow-sm">
-                <h3 class="text-lg font-bold text-berlinYellow font-montserrat">Sauce Fromage Allemande</h3>
-                <p class="dark:text-zinc-400 text-zinc-600 text-sm leading-relaxed">الفرماج تعنا سبيسيال، صوص دايبة وسخونة تغطي السندويش تعك وترجعو هبال.</p>
-            </div>
-            <div class="dark:bg-berlinCard bg-amber-50/50 p-8 rounded-2xl border dark:border-zinc-900 border-zinc-200 text-center space-y-4 shadow-sm">
-                <h3 class="text-lg font-bold text-berlinYellow font-montserrat">Service Livraison</h3>
-                <p class="dark:text-zinc-400 text-zinc-600 text-sm leading-relaxed">ما تكسرش راسك، الكوموند توصلك حتى لباب الدار سخونة وكأنك راك قاعد عندنا.</p>
+    <section id="about" class="about-section border-t border-b py-14 sm:py-16 transition-colors duration-300">
+        <div class="site-container">
+            <!-- FIX: Responsive grid: 1 col mobile, 2 sm, 3 md -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+                <!-- Card 1 -->
+                <div
+                    class="concept-card border rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-sm transition-all duration-300 hover:border-berlinYellow/30">
+                    <div class="concept-icon">
+                        <svg class="w-6 h-6 text-berlinYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-berlinYellow font-montserrat">Viande Fraiche 100%</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">اللحم تعنا مفروم يومياً، طري وبدون مجمدات باش تحس
+                        بالبنة الحقيقية في كل عضة.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="concept-card border rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-sm transition-all duration-300 hover:border-berlinYellow/30">
+                    <div class="concept-icon">
+                        <svg class="w-6 h-6 text-berlinYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-berlinYellow font-montserrat">Sauce Fromage Allemande</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">الفرماج تعنا سبيسيال، صوص دايبة وسخونة تغطي
+                        السندويش تعك وترجعو هبال.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="concept-card border rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-sm transition-all duration-300 hover:border-berlinYellow/30 sm:col-span-2 md:col-span-1">
+                    <div class="concept-icon">
+                        <svg class="w-6 h-6 text-berlinYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-base font-bold text-berlinYellow font-montserrat">Service Livraison</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">ما تكسرش راسك، الكوموند توصلك حتى لباب الدار سخونة
+                        وكأنك راك قاعد عندنا.</p>
+                </div>
+
             </div>
         </div>
     </section>
 
     <!--=======================================================================
-        4. LUXURY MENU GRID WITH DARIJA
+        4. LUXURY MENU GRID
+        FIX: Cards use menu-card class (dark bg in both modes).
+             Grid is 1 col on mobile, 2 on md, 3 on lg.
     ========================================================================-->
-    <main id="menu" class="max-w-7xl mx-auto px-6 py-24">
-        <div class="text-center mb-20 space-y-4">
-            <h2 class="text-3xl md:text-5xl font-black dark:text-white text-zinc-900 font-montserrat tracking-wider">LA COLLECTION BERLIN</h2>
-            <div class="w-16 h-[2px] bg-berlinYellow mx-auto"></div>
-            <p class="dark:text-zinc-400 text-zinc-600 text-sm uppercase tracking-widest font-montserrat">Découvrez nos spécialités et appelez pour réserver votre commande</p>
-        </div>
+    <main id="menu" class="py-16 sm:py-20 lg:py-24">
+        <div class="site-container">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Card 1 -->
-            <div class="menu-card dark:bg-berlinCard bg-white border dark:border-zinc-900 border-zinc-200 p-5 rounded-2xl flex flex-col justify-between shadow-md">
-                <div>
-                    <div class="w-full h-64 rounded-xl overflow-hidden p-1 bg-gradient-to-tr from-red-600 via-amber-500 to-yellow-400 mb-5 relative group">
-                        <img src="https://i.ibb.co/TDqxwn2C/image.png" alt="Berlin Burger Craft" class="w-full h-full object-cover rounded-lg transition-transform duration-500 group-hover:scale-105">
-                    </div>
-                    <div class="space-y-3 text-right">
-                        <div class="flex justify-between items-start flex-row-reverse">
-                            <h3 class="text-xl font-bold dark:text-white text-zinc-900 font-montserrat">Berlin Burger Craft</h3>
-                            <span class="text-xs font-bold text-berlinYellow bg-berlinYellow/10 px-3 py-1 rounded-full font-montserrat">Premium</span>
-                        </div>
-                        <!-- Darija Description -->
-                        <p class="dark:text-zinc-400 text-zinc-600 text-sm leading-relaxed font-light">
-                            طبقات من اللحم المشوي القرمش مع شرائح الجبن السويسري المدخن وصوص برلين السرية الغنية عن التعريف.
-                        </p>
-                    </div>
-                </div>
-                <div class="pt-6 flex justify-between items-center border-t dark:border-zinc-900 border-zinc-100 mt-6">
-                    <span class="text-lg font-black text-berlinYellow font-montserrat">450 DA</span>
-                    <a href="tel:0563674193" class="dark:bg-zinc-900 bg-zinc-100 dark:hover:bg-berlinYellow hover:bg-berlinYellow dark:text-zinc-300 text-zinc-700 hover:text-black dark:hover:text-black font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition duration-300 font-montserrat">Commander</a>
-                </div>
+            <!-- Section Header -->
+            <div class="text-center mb-12 sm:mb-16 space-y-3">
+                <span class="text-[10px] text-berlinYellow font-bold tracking-widest uppercase font-montserrat">Notre
+                    Selection</span>
+                <h2
+                    class="section-heading text-3xl sm:text-4xl md:text-5xl font-black text-white font-montserrat tracking-wider">
+                    LA COLLECTION BERLIN</h2>
+                <div class="w-12 h-[2px] bg-berlinYellow mx-auto"></div>
+                <p class="text-zinc-500 text-xs sm:text-sm uppercase tracking-widest font-montserrat max-w-md mx-auto">
+                    Decouvrez nos specialites et appelez pour reserver votre commande</p>
             </div>
 
-            <!-- Card 2 -->
-            <div class="menu-card dark:bg-berlinCard bg-white border dark:border-zinc-900 border-zinc-200 p-5 rounded-2xl flex flex-col justify-between shadow-md">
-                <div>
-                    <div class="w-full h-64 rounded-xl overflow-hidden p-1 bg-gradient-to-tr from-red-600 via-amber-500 to-yellow-400 mb-5 relative group">
-                        <img src="https://i.ibb.co/ksH0g7NF/image.png" alt="Crispy Chicken Cheese" class="w-full h-full object-cover rounded-lg transition-transform duration-500 group-hover:scale-105">
-                    </div>
-                    <div class="space-y-3 text-right">
-                        <div class="flex justify-between items-start flex-row-reverse">
-                            <h3 class="text-xl font-bold dark:text-white text-zinc-900 font-montserrat">Crispy Chicken Cheese</h3>
-                            <span class="text-xs font-bold text-berlinYellow bg-berlinYellow/10 px-3 py-1 rounded-full font-montserrat">New</span>
-                        </div>
-                        <!-- Darija Description -->
-                        <p class="dark:text-zinc-400 text-zinc-600 text-sm leading-relaxed font-light">
-                            صدر دجاج مقرمش ومتبل على الطريقة الألمانية، مغطس بالكامل in شلال من جبن الشيدر الذائب الساخن.
-                        </p>
-                    </div>
-                </div>
-                <div class="pt-6 flex justify-between items-center border-t dark:border-zinc-900 border-zinc-100 mt-6">
-                    <span class="text-lg font-black text-berlinYellow font-montserrat">480 DA</span>
-                    <a href="tel:0563674193" class="dark:bg-zinc-900 bg-zinc-100 dark:hover:bg-berlinYellow hover:bg-berlinYellow dark:text-zinc-300 text-zinc-700 hover:text-black dark:hover:text-black font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition duration-300 font-montserrat">Commander</a>
-                </div>
-            </div>
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
 
-            <!-- Card 3 -->
-            <div class="menu-card dark:bg-berlinCard bg-white border dark:border-zinc-900 border-zinc-200 p-5 rounded-2xl flex flex-col justify-between shadow-md">
-                <div>
-                    <div class="w-full h-64 rounded-xl overflow-hidden p-1 bg-gradient-to-tr from-red-600 via-amber-500 to-yellow-400 mb-5 relative group">
-                        <img src="https://i.ibb.co/r2yTpmMY/image.png" alt="Le Royal Berlin" class="w-full h-full object-cover rounded-lg transition-transform duration-500 group-hover:scale-105">
-                    </div>
-                    <div class="space-y-3 text-right">
-                        <div class="flex justify-between items-start flex-row-reverse">
-                            <h3 class="text-xl font-bold dark:text-white text-zinc-900 font-montserrat">Le Royal Berlin</h3>
+                <!-- Card 1 Berlin Burger Craft -->
+                <div class="menu-card border rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-md">
+                    <div>
+                        <div class="gradient-border-frame w-full mb-5 relative group overflow-hidden rounded-xl">
+                            <img src="https://i.ibb.co/TDqxwn2C/image.png" alt="Berlin Burger Craft"
+                                class="w-full h-52 sm:h-64 object-cover rounded-[13px] transition-transform duration-500 group-hover:scale-105">
                         </div>
-                        <!-- Darija Description -->
-                        <p class="dark:text-zinc-400 text-zinc-600 text-sm leading-relaxed font-light">
-                            الخلطة السحرية التي تجمع بين اللحم المفروم الفاخر والدجاج المتبل، مع طبقة مزدوجة من الجبن والبطاطا المقرمشة.
-                        </p>
+                        <div class="space-y-3 text-right">
+                            <div class="flex justify-between items-start flex-row-reverse">
+                                <h3 class="text-lg sm:text-xl font-bold text-white font-montserrat">Berlin Burger Craft
+                                </h3>
+                                <span
+                                    class="text-xs font-bold text-berlinYellow bg-berlinYellow/10 px-3 py-1 rounded-full font-montserrat border border-berlinYellow/20">Premium</span>
+                            </div>
+                            <p class="text-zinc-400 text-sm leading-relaxed font-light">
+                                طبقات من اللحم المشوي القرمش مع شرائح الجبن السويسري المدخن وصوص برلين السرية الغنية عن
+                                التعريف.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-5 flex justify-between items-center border-t border-zinc-800 mt-5">
+                        <span class="text-lg font-black text-berlinYellow font-montserrat">450 DA</span>
+                        <a href="tel:0563674193"
+                            class="bg-berlinYellow/10 hover:bg-berlinYellow text-berlinYellow hover:text-black font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition duration-300 font-montserrat border border-berlinYellow/20 hover:border-berlinYellow">Commander</a>
                     </div>
                 </div>
-                <div class="pt-6 flex justify-between items-center border-t dark:border-zinc-900 border-zinc-100 mt-6">
-                    <span class="text-lg font-black text-berlinYellow font-montserrat">550 DA</span>
-                    <a href="tel:0563674193" class="dark:bg-zinc-900 bg-zinc-100 dark:hover:bg-berlinYellow hover:bg-berlinYellow dark:text-zinc-300 text-zinc-700 hover:text-black dark:hover:text-black font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition duration-300 font-montserrat">Commander</a>
+
+                <!-- Card 2 Crispy Chicken Cheese -->
+                <div class="menu-card border rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-md">
+                    <div>
+                        <div class="gradient-border-frame w-full mb-5 relative group overflow-hidden rounded-xl">
+                            <img src="https://i.ibb.co/ksH0g7NF/image.png" alt="Crispy Chicken Cheese"
+                                class="w-full h-52 sm:h-64 object-cover rounded-[13px] transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="space-y-3 text-right">
+                            <div class="flex justify-between items-start flex-row-reverse">
+                                <h3 class="text-lg sm:text-xl font-bold text-white font-montserrat">Crispy Chicken
+                                    Cheese</h3>
+                                <span
+                                    class="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full font-montserrat border border-emerald-400/20">Nouveau</span>
+                            </div>
+                            <p class="text-zinc-400 text-sm leading-relaxed font-light">
+                                صدر دجاج مقرمش ومتبل على الطريقة الألمانية، مغطس بالكامل في شلال من جبن الشيدر الذائب
+                                الساخن.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-5 flex justify-between items-center border-t border-zinc-800 mt-5">
+                        <span class="text-lg font-black text-berlinYellow font-montserrat">480 DA</span>
+                        <a href="tel:0563674193"
+                            class="bg-berlinYellow/10 hover:bg-berlinYellow text-berlinYellow hover:text-black font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition duration-300 font-montserrat border border-berlinYellow/20 hover:border-berlinYellow">Commander</a>
+                    </div>
                 </div>
+
+                <!-- Card 3 Le Royal Berlin -->
+                <div
+                    class="menu-card border rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-md md:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="gradient-border-frame w-full mb-5 relative group overflow-hidden rounded-xl">
+                            <img src="https://i.ibb.co/r2yTpmMY/image.png" alt="Le Royal Berlin"
+                                class="w-full h-52 sm:h-64 md:h-52 lg:h-64 object-cover rounded-[13px] transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        <div class="space-y-3 text-right">
+                            <div class="flex justify-between items-start flex-row-reverse">
+                                <h3 class="text-lg sm:text-xl font-bold text-white font-montserrat">Le Royal Berlin</h3>
+                                <span
+                                    class="text-xs font-bold text-red-400 bg-red-400/10 px-3 py-1 rounded-full font-montserrat border border-red-400/20">Signature</span>
+                            </div>
+                            <p class="text-zinc-400 text-sm leading-relaxed font-light">
+                                الخلطة السحرية التي تجمع بين اللحم المفروم الفاخر والدجاج المتبل، مع طبقة مزدوجة من
+                                الجبن والبطاطا المقرمشة.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-5 flex justify-between items-center border-t border-zinc-800 mt-5">
+                        <span class="text-lg font-black text-berlinYellow font-montserrat">550 DA</span>
+                        <a href="tel:0563674193"
+                            class="bg-berlinYellow/10 hover:bg-berlinYellow text-berlinYellow hover:text-black font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition duration-300 font-montserrat border border-berlinYellow/20 hover:border-berlinYellow">Commander</a>
+                    </div>
+                </div>
+
             </div>
         </div>
     </main>
 
     <!--=======================================================================
-        5. GALLERY SECTION (IMAGES D'ORIGINE)
+        5. GALLERY SECTION
+        FIX: gallery-grid class gives 2 cols on phones, 4 on wider screens.
     ========================================================================-->
-    <section id="gallery" class="max-w-7xl mx-auto px-6 py-16">
-        <div class="text-center mb-16 space-y-4">
-            <h2 class="text-3xl font-black dark:text-white text-zinc-900 font-montserrat tracking-wider">GALERIE CULINAIRE</h2>
-            <div class="w-12 h-[2px] bg-berlinYellow mx-auto"></div>
-        </div>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            <div class="h-64 rounded-xl overflow-hidden shadow-md group p-1 bg-gradient-to-tr from-red-600 to-yellow-400">
-                <img src="https://i.ibb.co/SwRHgYnP/image.png" alt="Tacos Cheesy" class="w-full h-full object-cover rounded-lg transition-transform duration-700 group-hover:scale-105">
-            </div>
-            <div class="h-64 rounded-xl overflow-hidden shadow-md group p-1 bg-gradient-to-tr from-red-600 to-yellow-400">
-                <img src="https://i.ibb.co/0VMtPF12/image.png" alt="Box Famille" class="w-full h-full object-cover rounded-lg transition-transform duration-700 group-hover:scale-105">
-            </div>
-            <div class="h-64 rounded-xl overflow-hidden shadow-md group p-1 bg-gradient-to-tr from-red-600 to-yellow-400">
-                <img src="https://i.ibb.co/1Js8Xcn7/image.png" alt="Mix Box" class="w-full h-full object-cover rounded-lg transition-transform duration-700 group-hover:scale-105">
-            </div>
-            <div class="h-64 rounded-xl overflow-hidden shadow-md group p-1 bg-gradient-to-tr from-red-600 to-yellow-400">
-                <img src="https://i.ibb.co/TDqxwn2C/image.png" alt="Burger Detail" class="w-full h-full object-cover rounded-lg transition-transform duration-700 group-hover:scale-105">
-            </div>
-        </div>
-    </section>
+    <section id="gallery" class="py-12 sm:py-16">
+        <div class="site-container">
 
-    <!--=======================================================================
-        6. FAQ SECTION (LIVRAISON EN DARIJA)
-    ========================================================================-->
-    <section id="faq" class="max-w-4xl mx-auto px-6 py-16">
-        <div class="text-center mb-16 space-y-4">
-            <h2 class="text-3xl font-black dark:text-white text-zinc-900 font-montserrat tracking-wider">QUESTIONS FRÉQUENTES</h2>
-            <div class="w-12 h-[2px] bg-berlinYellow mx-auto"></div>
-        </div>
-
-        <div class="space-y-4 text-right">
-            <!-- FAQ Item 1 -->
-            <div class="faq-item dark:bg-berlinCard bg-white border dark:border-zinc-900 border-zinc-200 rounded-xl p-5 cursor-pointer shadow-sm">
-                <div class="flex justify-between items-center flex-row-reverse">
-                    <h4 class="text-base font-bold dark:text-white text-zinc-900">أين يقع المحل وجدول التوقيت؟</h4>
-                    <svg class="faq-icon w-5 h-5 text-berlinYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </div>
-                <div class="faq-answer mt-3 dark:text-zinc-400 text-zinc-600 text-sm leading-relaxed">
-                    المحل تعنا متواجد في قلب الجلفة، نفتحو كل يوم من الساعة 11:00 صباحاً حتى منتصف الليل باش نلبيو كل طلباتكم.
-                </div>
+            <div class="text-center mb-10 sm:mb-14 space-y-3">
+                <span class="text-[10px] text-berlinYellow font-bold tracking-widest uppercase font-montserrat">Nos
+                    Creations</span>
+                <h2 class="section-heading text-3xl sm:text-4xl font-black text-white font-montserrat tracking-wider">
+                    GALERIE CULINAIRE</h2>
+                <div class="w-10 h-[2px] bg-berlinYellow mx-auto"></div>
             </div>
 
-            <!-- FAQ Item 2 -->
-            <div class="faq-item dark:bg-berlinCard bg-white border dark:border-zinc-900 border-zinc-200 rounded-xl p-5 cursor-pointer shadow-sm">
-                <div class="flex justify-between items-center flex-row-reverse">
-                    <h4 class="text-base font-bold dark:text-white text-zinc-900">هل اللحوم المستخدمة طازجة؟</h4>
-                    <svg class="faq-icon w-5 h-5 text-berlinYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            <!-- FIX: gallery-grid 2 columns on mobile, 4 on md -->
+            <div class="gallery-grid grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div class="gradient-border-frame overflow-hidden rounded-xl group">
+                    <img src="https://i.ibb.co/SwRHgYnP/image.png" alt="Tacos Cheesy"
+                        class="gallery-img w-full h-40 sm:h-56 md:h-64 object-cover rounded-[13px] transition-transform duration-700 group-hover:scale-110">
                 </div>
-                <div class="faq-answer mt-3 dark:text-zinc-400 text-zinc-600 text-sm leading-relaxed">
-                    نعم 100%، نستخدمو غير اللحم المفروم الطازج يومياً والدجاج المتبل بعناية، بدون أي مجمدات لضمان الجودة العالية.
+                <div class="gradient-border-frame overflow-hidden rounded-xl group">
+                    <img src="https://i.ibb.co/0VMtPF12/image.png" alt="Box Famille"
+                        class="gallery-img w-full h-40 sm:h-56 md:h-64 object-cover rounded-[13px] transition-transform duration-700 group-hover:scale-110">
                 </div>
-            </div>
-
-            <!-- FAQ Item 3 (Livraison en Darija) -->
-            <div class="faq-item dark:bg-berlinCard bg-white border dark:border-zinc-900 border-zinc-200 rounded-xl p-5 cursor-pointer shadow-sm">
-                <div class="flex justify-between items-center flex-row-reverse">
-                    <h4 class="text-base font-bold dark:text-white text-zinc-900">كيفاش نقدر نطلب التوصيل؟</h4>
-                    <svg class="faq-icon w-5 h-5 text-berlinYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <div class="gradient-border-frame overflow-hidden rounded-xl group">
+                    <img src="https://i.ibb.co/1Js8Xcn7/image.png" alt="Mix Box"
+                        class="gallery-img w-full h-40 sm:h-56 md:h-64 object-cover rounded-[13px] transition-transform duration-700 group-hover:scale-110">
                 </div>
-                <div class="faq-answer mt-3 dark:text-zinc-400 text-zinc-600 text-sm leading-relaxed">
-                    سهلة جداً، يكفي تتصل بنا مباشرة على الرقم 0563674193 والكاموند تعك توجد وتوصلك سخونة وبنينة حتى لباب الدار في الجلفة.
+                <div class="gradient-border-frame overflow-hidden rounded-xl group">
+                    <img src="https://i.ibb.co/TDqxwn2C/image.png" alt="Burger Detail"
+                        class="gallery-img w-full h-40 sm:h-56 md:h-64 object-cover rounded-[13px] transition-transform duration-700 group-hover:scale-110">
                 </div>
             </div>
         </div>
     </section>
 
     <!--=======================================================================
-        7. CALL TO ACTION & LIVRAISON (WITH MAP LINK)
+        6. FAQ SECTION
+        FIX: faq-item class controls bg (dark in both modes).
+             Text is always light.
     ========================================================================-->
-    <section class="max-w-7xl mx-auto px-6 pb-28">
-        <div class="w-full bg-gradient-to-br dark:from-berlinCard dark:to-zinc-950 from-zinc-50 to-zinc-100 border dark:border-zinc-900 border-zinc-200 p-10 md:p-16 text-center relative overflow-hidden rounded-2xl luxury-glow">
-            <div class="absolute -top-24 -left-24 w-60 h-60 bg-berlinYellow/5 rounded-full blur-3xl"></div>
-            
-            <h3 class="text-3xl md:text-5xl font-black dark:text-white text-zinc-900 font-montserrat mb-6">Service Livraison Disponible</h3>
-            <p class="dark:text-zinc-400 text-zinc-600 text-sm md:text-base max-w-xl mx-auto mb-10 leading-relaxed font-medium">
-                عيط لنا دركا، وجد روحك لأقوى تجربة ذوقية. التوصيل سريع والسندويش يوصلك يسيل بالفرماج وبنين كأنك في قلب برلين.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto mb-10">
-                <a href="tel:0563674193" class="w-full bg-berlinYellow hover:bg-yellow-500 text-black font-black text-xs uppercase tracking-widest py-5 rounded-xl flex items-center justify-center gap-2 transition duration-300 font-montserrat hover:scale-105 shadow-md">
-                    Appeler: 0563674193
-                </a>
-                <a href="https://www.instagram.com/berlincheese17" target="_blank" class="w-full dark:bg-zinc-900 bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs uppercase tracking-widest py-5 rounded-xl flex items-center justify-center gap-2 transition duration-300 font-montserrat hover:scale-105 shadow-md">
-                    Instagram Official
-                </a>
+    <section id="faq" class="py-12 sm:py-16">
+        <!-- FIX: max-w-3xl for FAQ keeps it readable, centered with mx-auto -->
+        <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-10 sm:mb-14 space-y-3">
+                <span class="text-[10px] text-berlinYellow font-bold tracking-widest uppercase font-montserrat">Vos
+                    Questions</span>
+                <h2 class="section-heading text-3xl sm:text-4xl font-black text-white font-montserrat tracking-wider">
+                    QUESTIONS FREQUENTES</h2>
+                <div class="w-10 h-[2px] bg-berlinYellow mx-auto"></div>
             </div>
 
-            <!-- New Map Link Integration -->
-            <div class="mt-8 pt-8 border-t dark:border-zinc-900 border-zinc-200">
-                <p class="text-berlinRed dark:text-berlinYellow font-bold text-sm tracking-wider uppercase mb-4 font-montserrat">Trouvez notre adresse à Djelfa</p>
-                <a href="https://maps.google.com/?q=Batiment%20de%20berbih,%20M67X+XW%20Djelfa" target="_blank" class="inline-flex items-center gap-3 px-6 py-3 rounded-full dark:bg-berlinCard bg-white border dark:border-zinc-800 border-zinc-200 text-zinc-700 dark:text-zinc-300 hover:border-berlinYellow dark:hover:border-berlinYellow transition duration-300 group">
-                    <!-- Pin Icon -->
-                    <svg class="w-5 h-5 text-berlinRed dark:text-berlinYellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                    <span class="text-sm font-bold group-hover:text-berlinYellow transition">📍 بناية بربيح، M67X+XW Djelfa</span>
-                </a>
+            <div class="space-y-3 sm:space-y-4 text-right">
+
+                <!-- FAQ 1 -->
+                <div
+                    class="faq-item border rounded-xl p-4 sm:p-5 cursor-pointer shadow-sm transition-all duration-300 hover:border-berlinYellow/30">
+                    <div class="flex justify-between items-center flex-row-reverse">
+                        <h4 class="text-sm sm:text-base font-bold text-white pr-4">اين يقع المحل وجدول التوقيت؟</h4>
+                        <svg class="faq-icon w-5 h-5 text-berlinYellow flex-shrink-0" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+                        المحل تعنا متواجد في قلب الجلفة، نفتحو كل يوم من الساعة 11:00 صباحاً حتى منتصف الليل باش نلبيو
+                        كل طلباتكم.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div
+                    class="faq-item border rounded-xl p-4 sm:p-5 cursor-pointer shadow-sm transition-all duration-300 hover:border-berlinYellow/30">
+                    <div class="flex justify-between items-center flex-row-reverse">
+                        <h4 class="text-sm sm:text-base font-bold text-white pr-4">هل اللحوم المستخدمة طازجة؟</h4>
+                        <svg class="faq-icon w-5 h-5 text-berlinYellow flex-shrink-0" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+                        نعم 100%، نستخدمو غير اللحم المفروم الطازج يومياً والدجاج المتبل بعناية، بدون أي مجمدات لضمان
+                        الجودة العالية.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div
+                    class="faq-item border rounded-xl p-4 sm:p-5 cursor-pointer shadow-sm transition-all duration-300 hover:border-berlinYellow/30">
+                    <div class="flex justify-between items-center flex-row-reverse">
+                        <h4 class="text-sm sm:text-base font-bold text-white pr-4">كيفاش نقدر نطلب التوصيل؟</h4>
+                        <svg class="faq-icon w-5 h-5 text-berlinYellow flex-shrink-0" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+                        سهلة جداً، يكفي تتصل بنا مباشرة على الرقم 0563674193 والكاموند تعك توجد وتوصلك سخونة وبنينة حتى
+                        لباب الدار في الجلفة.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--=======================================================================
+        7. CALL TO ACTION
+        FIX: cta-card class controls background (dark in both modes).
+             Buttons in .cta-btn-group are full-width on mobile.
+             Decorative orbs inside overflow:hidden container.
+    ========================================================================-->
+    <section class="pb-20 sm:pb-28">
+        <div class="site-container">
+            <div
+                class="cta-card w-full border p-8 sm:p-12 md:p-16 text-center relative overflow-hidden rounded-2xl luxury-glow">
+
+                <!-- Decorative ambient orbs inside overflow:hidden - no page overflow possible -->
+                <div class="absolute -top-20 -left-20 w-48 h-48 rounded-full blur-3xl pointer-events-none"
+                    style="background: rgba(255,199,0,0.05)"></div>
+                <div class="absolute -bottom-16 -right-16 w-40 h-40 rounded-full blur-3xl pointer-events-none"
+                    style="background: rgba(229,62,62,0.04)"></div>
+
+                <!-- Heading -->
+                <h3
+                    class="cta-heading text-2xl sm:text-3xl md:text-5xl font-black text-white font-montserrat mb-4 sm:mb-6 relative z-10">
+                    Service Livraison Disponible
+                </h3>
+
+                <!-- Subtitle -->
+                <p
+                    class="text-zinc-400 text-sm md:text-base max-w-lg mx-auto mb-8 sm:mb-10 leading-relaxed font-medium relative z-10">
+                    عيط لنا دركا، وجد روحك لاقوى تجربة ذوقية. التوصيل سريع والسندويش يوصلك يسيل بالفرماج وبنين كانك في
+                    قلب برلين.
+                </p>
+
+                <!-- CTA Buttons FIX: Full-width on mobile, auto on sm+ -->
+                <div class="cta-btn-group max-w-md mx-auto mb-8 sm:mb-10 relative z-10">
+                    <a href="tel:0563674193"
+                        class="bg-berlinYellow hover:bg-yellow-400 text-black font-black text-xs uppercase tracking-widest py-4 sm:py-5 px-6 rounded-xl flex items-center justify-center gap-2 transition duration-300 font-montserrat hover:scale-105 shadow-md">
+                        Appeler: 0563674193
+                    </a>
+                    <a href="https://www.instagram.com/berlincheese17" target="_blank" rel="noopener"
+                        class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs uppercase tracking-widest py-4 sm:py-5 px-6 rounded-xl flex items-center justify-center gap-2 transition duration-300 font-montserrat hover:scale-105 shadow-md border border-zinc-700">
+                        Instagram Official
+                    </a>
+                </div>
+
+                <!-- Map Link -->
+                <div class="pt-6 border-t border-zinc-800 relative z-10">
+                    <p class="text-berlinYellow font-bold text-xs tracking-wider uppercase mb-4 font-montserrat">Trouvez
+                        notre adresse a Djelfa</p>
+                    <a href="https://maps.google.com/?q=Batiment%20de%20berbih,%20M67X+XW%20Djelfa" target="_blank"
+                        rel="noopener"
+                        class="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-zinc-700 bg-zinc-900/60 text-zinc-300 hover:border-berlinYellow hover:text-berlinYellow transition duration-300 group text-sm font-bold">
+                        <svg class="w-4 h-4 text-berlinRed group-hover:text-berlinYellow transition flex-shrink-0"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span>بناية بربيح، M67X+XW Djelfa</span>
+                    </a>
+                </div>
+
             </div>
         </div>
     </section>
 
     <!--=======================================================================
         8. FOOTER
+        FIX: Always dark background (bg-black).
+             Inner container uses site-container for equal horizontal spacing.
     ========================================================================-->
-    <footer class="w-full bg-black text-zinc-600 py-12 text-xs border-t dark:border-zinc-900 border-zinc-200 font-montserrat tracking-wider">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 mb-8">
-            <div class="text-center md:text-right">
-                <p class="font-black text-white text-xl tracking-widest mb-1">BERLIN CHEESE</p>
-                <p class="text-berlinYellow font-bold text-[10px] uppercase tracking-widest">Batiment De Berbih, M67X+XW Djelfa</p>
+    <footer class="w-full py-10 sm:py-12 border-t border-zinc-900 font-montserrat tracking-wider">
+        <div class="site-container">
+
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 mb-6 sm:mb-8">
+                <!-- Brand -->
+                <div class="text-center md:text-right">
+                    <p class="font-black text-white text-lg sm:text-xl tracking-widest mb-1">BERLIN CHEESE</p>
+                    <p class="text-berlinYellow font-bold text-[10px] uppercase tracking-widest">Batiment De Berbih,
+                        M67X+XW Djelfa</p>
+                </div>
+
+                <!-- Links -->
+                <div class="flex gap-6 sm:gap-8 font-bold uppercase text-[10px] tracking-widest text-zinc-400">
+                    <a href="#menu" class="hover:text-berlinYellow transition duration-300">Menu</a>
+                    <a href="https://www.instagram.com/berlincheese17" target="_blank" rel="noopener"
+                        class="hover:text-berlinYellow transition duration-300">Instagram</a>
+                    <a href="tel:0563674193" class="hover:text-berlinYellow transition duration-300">Contact</a>
+                </div>
             </div>
-            
-            <div class="flex gap-8 font-bold uppercase text-[10px] tracking-widest text-zinc-400">
-                <a href="#menu" class="hover:text-berlinYellow transition duration-300">Menu</a>
-                <a href="https://www.instagram.com/berlincheese17" target="_blank" class="hover:text-berlinYellow transition duration-300">Instagram</a>
-                <a href="tel:0563674193" class="hover:text-berlinYellow transition duration-300">Contact</a>
+
+            <!-- Copyright Row -->
+            <div
+                class="w-full border-t border-zinc-900/60 pt-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-zinc-700 text-[10px]">
+                <p>&copy; 2026 Berlin Cheese. Tous droits reserves.</p>
+                <p class="text-berlinYellow/50 font-bold uppercase tracking-widest">Premium Street Food Studio</p>
             </div>
-        </div>
-        
-        <div class="w-full border-t border-zinc-900/40 pt-6 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between text-zinc-700">
-            <p>&copy; 2026 Berlin Cheese. Tous droits réservés.</p>
-            <p class="mt-2 sm:mt-0 text-berlinRed/80 dark:text-berlinYellow/60 font-bold uppercase tracking-widest text-[9px]">Premium Street Food Studio</p>
+
         </div>
     </footer>
 
     <!--=======================================================================
         9. JAVASCRIPT LOGIC
+        FIX: Theme toggle toggles 'dark' class on html element.
+             Default is always dark mode.
     ========================================================================-->
     <script>
-        // Theme Toggle Logic
+        // ====================================================================
+        // THEME TOGGLE — Dark mode default
+        // ====================================================================
         const themeToggleBtn = document.getElementById('theme-toggle');
         const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
         const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
-        if (document.documentElement.classList.contains('dark') || !('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            themeToggleLightIcon.classList.remove('hidden');
-            document.documentElement.classList.add('dark');
-        } else {
-            themeToggleDarkIcon.classList.remove('hidden');
-            document.documentElement.classList.remove('dark');
+        // FIX: Apply theme cleanly
+        function applyTheme(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                themeToggleLightIcon.classList.remove('hidden');
+                themeToggleDarkIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                themeToggleDarkIcon.classList.remove('hidden');
+                themeToggleLightIcon.classList.add('hidden');
+            }
         }
 
-        themeToggleBtn.addEventListener('click', function() {
-            themeToggleDarkIcon.classList.toggle('hidden');
-            themeToggleLightIcon.classList.toggle('hidden');
+        // Check saved preference; default = dark
+        const savedTheme = localStorage.getItem('color-theme');
+        applyTheme(savedTheme !== 'light');
 
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('color-theme', 'light');
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('color-theme', 'dark');
-            }
+        themeToggleBtn.addEventListener('click', function () {
+            const isDark = document.documentElement.classList.contains('dark');
+            applyTheme(!isDark);
+            localStorage.setItem('color-theme', !isDark ? 'dark' : 'light');
         });
 
-        // FAQ Accordion Logic
+        // ====================================================================
+        // FAQ ACCORDION — Single item open at a time
+        // ====================================================================
         const faqItems = document.querySelectorAll('.faq-item');
         faqItems.forEach(item => {
             item.addEventListener('click', () => {
@@ -411,4 +1077,5 @@
     </script>
 
 </body>
+
 </html>
